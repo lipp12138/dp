@@ -34,13 +34,31 @@ footer{padding-block:12px}.free{font-size:25px}.free small{font:400 14px/1.6 "Mi
 @media(min-width:761px) and (max-height:710px){.hero{min-height:94px}.hero-heading{gap:17px}.season-number{font-size:78px;letter-spacing:-7px}.hero h1{font-size:30px}.hero .kicker{display:none}.hero-meta{margin-top:7px;gap:12px}.hero-meta .slogan{font-size:12px}.event-date{padding:2px 8px}.event-date strong{font-size:13px}.art{max-height:98px}.free{font-size:22px}.free small{font-size:12px}.sponsor{min-height:58px;padding:8px 17px;gap:14px}.sponsor strong{font-size:34px}.sponsor-label{font-size:12px}footer{padding-block:10px}}
 @media(max-width:760px){.hero{grid-template-columns:1.45fr .65fr;min-height:112px}.hero-heading{gap:12px}.season-number{font-size:72px;letter-spacing:-7px;padding-right:5px}.hero h1{font-size:27px;letter-spacing:-1px}.hero .kicker{font-size:8px;letter-spacing:.8px;margin-bottom:8px}.hero-meta{gap:7px;margin-top:9px;flex-wrap:wrap}.hero-meta .slogan{font-size:11px;letter-spacing:0}.event-date{padding:3px 7px;gap:6px}.event-date span{font-size:10px}.event-date strong{font-size:12px}.art{max-height:115px;width:145%;margin-left:-15px}.free{font-size:18px}.free small{font-size:11px;margin-top:5px;max-width:190px}.sponsor{display:block;min-height:66px;padding:8px 14px;flex-shrink:0}.sponsor-label{display:block;font-size:11px;line-height:1.4}.sponsor strong{display:block;font-size:32px;margin-top:3px}footer{gap:10px;padding-block:10px}}
 @media(max-width:760px) and (max-height:740px){.hero{display:block;min-height:0}.hero-heading{gap:11px}.season-number{font-size:52px;letter-spacing:-5px}.hero h1{font-size:23px;white-space:normal}.hero .kicker,.hero .art{display:none}.hero-meta{margin-top:6px}.hero-meta .slogan{display:none}.event-date{padding:1px 6px}.event-date strong{font-size:11px}.free{font-size:17px}.free small{font-size:10px}.sponsor{min-height:58px;padding:6px 10px}.sponsor strong{font-size:29px}.sponsor-label{font-size:10px}footer{padding-block:8px}}
+body{height:auto;min-height:100svh}
+.poster{height:auto;min-height:min(800px,calc(100svh - 32px));max-height:none;grid-template-rows:auto minmax(min-content,1fr) auto auto auto;box-shadow:0 14px 36px #041c1470}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px}
+.season-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.season-nav a{padding:5px 9px;border:1px solid var(--line);color:var(--cream);font-size:14px;line-height:1.4;text-decoration:none}
+.season-nav a:hover,.season-nav a:focus-visible{border-color:var(--lime)}
+.roster{border-radius:6px;box-shadow:0 4px 0 #0c281f70}
+.players li{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;border-radius:4px}
+.players-dense li{min-height:36px;padding:4px 6px;font-size:21px}
+.rule .title{color:#f5d78b}
+.roster-message{margin:0;font-size:14px}
+@media(max-width:760px){.players-dense li{min-height:29px;padding:3px 4px;font-size:16px}.players-dense .long-name{font-size:13px}}
+@media(max-width:520px){header{grid-template-columns:1fr auto}.season-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
-@media print{@page{size:A4 landscape;margin:0}body{padding:0;height:210mm;background:var(--green)}.poster{width:297mm;height:210mm;max-width:none;max-height:none;border:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}}
+@media print{@page{size:A4 landscape;margin:0}body{padding:0;height:210mm;min-height:0;background:var(--green)}.poster{width:297mm;height:210mm;min-height:0;max-width:none;max-height:none;border:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}}
 </style>
+<script src="./dp2-players.js" defer></script>
 </head>
 <body>
 <main class="poster" aria-label="第二届 DP 德州联赛报名海报">
-<header><div class="brand"><span class="logo">dp.</span><span class="brand-name">POKER LEAGUE<br>SEASON 02</span></div><span class="status">选手招募中</span></header>
+<header>
+<div class="brand"><span class="logo">dp.</span><span class="brand-name">POKER LEAGUE<br>SEASON 02</span></div>
+<nav class="season-nav" aria-label="赛季导航"><a href="./dp1.html">S1 赛果</a><a href="./dp2king.html">S2 比赛赛程</a></nav>
+<span class="status">选手招募中</span>
+</header>
 <section class="hero" aria-labelledby="title">
 <div><p class="kicker">DP POKER LEAGUE / SECOND SEASON</p><div class="hero-heading"><span class="season-number" aria-label="S2 第二赛季">S2</span><h1 id="title">第二届 DP<br><span>德州联赛</span></h1></div><div class="hero-meta"><div class="event-date" aria-label="海报日期"><strong><time datetime="2026-11-30">2026.11.30</time></strong></div><p class="slogan">这一桌，<b>谁来封王？</b></p></div></div>
 <svg class="art" viewBox="0 0 380 280" aria-hidden="true">
@@ -50,18 +68,22 @@ footer{padding-block:12px}.free{font-size:25px}.free small{font:400 14px/1.6 "Mi
 <g transform="translate(235 129) rotate(17)" filter="url(#shadow)"><rect x="-66" y="-96" width="132" height="192" rx="8" fill="#d9dfcb"/><rect x="-58" y="-88" width="116" height="176" rx="4" fill="none" stroke="#bf56464d"/><g fill="#c14e3c" font-family="Georgia,serif"><text x="-52" y="-61" font-size="30">A</text><text x="-52" y="-40" font-size="22">♥</text><text x="0" y="28" font-size="100" text-anchor="middle">♥</text><text x="-52" y="-61" font-size="30" transform="rotate(180)">A</text></g></g>
 <g transform="translate(154 143) rotate(-13)" filter="url(#shadow)"><rect x="-66" y="-96" width="132" height="192" rx="8" fill="#f5f3e8"/><rect x="-58" y="-88" width="116" height="176" rx="4" fill="none" stroke="#143b2e40"/><g fill="#143b2e" font-family="Georgia,serif"><text x="-52" y="-61" font-size="30">A</text><use href="#spade" transform="translate(-42 -44) scale(.16)"/><use href="#spade" transform="translate(0 -2) scale(.8)"/><text x="-52" y="-61" font-size="30" transform="rotate(180)">A</text></g><path d="M-15-24l4-15 11 8 11-8 4 15Z" fill="#e0ef8b"/></g>
 <g transform="translate(279 219) rotate(-12)" filter="url(#shadow)"><circle cy="9" r="36" fill="#6e803b"/><circle cy="3" r="36" fill="#a3b85a"/><circle cy="-4" r="36" fill="#e0ef8b"/><circle cy="-4" r="30" fill="none" stroke="#36553a" stroke-width="6" stroke-dasharray="9 14.56"/><circle cy="-4" r="23" fill="#143b2e"/><text y="4" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="900" font-style="italic" letter-spacing="-2" fill="#e0ef8b">dp.</text></g>
-<g transform="translate(315 52) rotate(12)"><circle r="37" fill="#e0ef8b"/><circle r="31" fill="none" stroke="#143b2e"/><text y="-4" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#143b2e">S2</text><text y="14" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" font-size="9" fill="#143b2e">只为头衔</text></g>
+<g transform="translate(315 52) rotate(12)"><circle r="37" fill="#e0ef8b"/><circle r="31" fill="none" stroke="#143b2e"/><text y="9" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-weight="700" fill="#143b2e">S2</text></g>
 <path d="M71 57l-13-8m20-2-4-13M54 70l-12-1M331 149v12m-6-6h12" fill="none" stroke="#e0ef8b" stroke-width="1.5" stroke-linecap="round"/>
 </svg>
 </section>
-<section class="roster" aria-labelledby="lineup"><div class="roster-label"><h2 id="lineup">已报名选手 <b>8 位</b></h2><span>THE LINEUP</span></div><ul class="players"><li>miko</li><li>赌神</li><li>牛油果</li><li class="long-name">鲸鱼马戏团</li><li>牛的</li><li>PA</li><li>nu11</li><li>fff</li></ul></section>
+<section class="roster" aria-labelledby="lineup">
+<div class="roster-label"><h2 id="lineup">已报名选手 <b data-player-count hidden></b></h2><span>THE LINEUP</span></div>
+<ul class="players" data-player-list aria-labelledby="lineup" role="list"></ul>
+<p class="roster-message" data-player-message>报名名单暂不可用</p>
+</section>
 <section class="rules" aria-label="赛程和规则">
 <div class="rule"><h2><span class="suit">♣</span>什么时候打？</h2><p><strong>本周报名、练习，<br>下周正式开赛。</strong></p></div>
 <div class="rule"><h2><span class="suit">♠</span>怎么决胜负？<span class="pending">暂定</span></h2><p><strong>同桌竞技，积分归零即淘汰。</strong><br>留到最后，就是冠军。</p></div>
-<div class="rule"><h2><span class="suit">♔</span>冠军有什么？</h2><p>赢得群内专属头衔 <strong class="title">S2 赌王</strong>。</p><p class="small">第一届为 S1 赌王，第二届为 S2 赌王；<br>蝉联两届为 S1S2 赌王，以此类推。</p></div>
+<div class="rule"><h2><span class="suit">♔</span>冠军有什么？</h2><p><strong class="title">S2 赌王称号</strong> + <strong class="title">50 元 KFC 套餐</strong></p><p class="small">本次奖励由 <strong>nico</strong> 赞助，特别感谢！</p><p class="small">第一届为 S1 赌王，第二届为 S2 赌王；<br>蝉联两届为 S1S2 赌王，以此类推。</p></div>
 <div class="server-info" aria-label="比赛服务器及启动命令"><div class="server-top"><strong>专用比赛服务器</strong><span><b>皇家德州扑克</b> · 最少下注 <b>100</b> · 仅保留 <b>10、J、Q、K、A</b></span><span class="terminal-only">仅支持命令行模式</span></div><code class="server-command"><span class="command-label">启动命令</span>./client -h 182.38.178.21 -n {你的名字}</code></div>
 </section>
-<footer><div class="free">报名免费 · 没有奖金<small>私聊我报名，或在群里 @ 我。</small></div><div class="sponsor" aria-label="感谢服务器支持：miko。"><span class="sponsor-label">感谢服务器支持</span><strong>miko</strong></div></footer>
+<footer><div class="free">报名方式<small>私聊我报名，或在群里 @ 我。</small></div><div class="sponsor" aria-label="服务器支持和技术支持：miko"><span class="sponsor-label">服务器支持和技术支持</span><strong>miko</strong></div></footer>
 </main>
 </body>
 </html>

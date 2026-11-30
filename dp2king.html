@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c19">
+<title>第二届 DP 德州联赛 · 比赛赛程</title>
+<style>
+:root {
+    color-scheme: dark;
+    --deep: #101c19;
+    --surface: #1b2c27;
+    --row: #14241f;
+    --cream: #f7f8f0;
+    --muted: #aebfb5;
+    --mint: #a1e0cf;
+    --gold: #f4cf78;
+    --line: #cfebdd24;
+}
+
+* { box-sizing: border-box; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--deep);
+    color: var(--cream);
+    font: 1rem/1.65 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.page {
+    width: min(100% - 56px, 1200px);
+    margin: 0 auto;
+    padding: 19px 0 52px;
+}
+
+.topbar, .brand, .topbar nav {
+    display: flex;
+    align-items: center;
+}
+
+.topbar {
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand { gap: 10px; color: var(--muted); font-size: .8125rem; }
+.logo {
+    color: #b4d5c7;
+    font: italic 900 29px/.9 Arial, sans-serif;
+    letter-spacing: -3px;
+}
+
+.topbar nav { flex-wrap: wrap; gap: 4px 10px; }
+.topbar a {
+    padding: 3px 5px;
+    color: var(--muted);
+    font-size: .8125rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.topbar a:hover, .topbar a:focus-visible { color: var(--cream); text-decoration: underline; }
+
+.hero {
+    padding-top: clamp(30px, 5vw, 51px);
+    text-align: center;
+}
+
+.hero h1 { color: var(--muted); font-size: 1.125rem; font-weight: 600; }
+
+.champion {
+    display: grid;
+    justify-items: center;
+    gap: 11px;
+    margin-top: 16px;
+}
+
+.champion h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: clamp(1.8rem, 4.2vw, 2.375rem);
+    line-height: 1.16;
+}
+
+.champion-mark { font: 1.05em/1 Georgia, serif; }
+
+.champion-name {
+    display: inline-block;
+    min-width: 157px;
+    max-width: 100%;
+    padding: 9px 22px;
+    border: 1px solid #ffe4a2;
+    border-radius: 10px;
+    background: linear-gradient(125deg, #f9df93, #eaae4c);
+    box-shadow: 0 5px 15px #080e0b70;
+    color: #35260f;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.champion .winner { padding-inline: 28px; font-size: clamp(1.3rem, 3.2vw, 1.9rem); }
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: .8125rem;
+}
+
+.date b { margin-left: 4px; font-weight: 500; }
+
+.schedule { margin-top: 42px; }
+.schedule > h2 { margin-bottom: 17px; font-size: 1.125rem; }
+
+.stages, .legend, .results, .players {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(17px, 2.7vw, 32px);
+}
+
+.stage { min-width: 0; }
+.stage-heading { margin-bottom: 10px; text-align: center; }
+.round { color: var(--muted); font-size: .8125rem; }
+.stage h3 { color: var(--mint); font-size: 1.375rem; line-height: 1.38; }
+
+.stage-card {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.stage dl div, .results li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2px 10px;
+    min-height: 44px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: var(--row);
+    font-size: .9375rem;
+}
+
+.stage dl div + div, .results li + li { margin-top: 7px; }
+.stage dt { color: var(--cream); }
+.stage dd { color: var(--muted); }
+
+.outcome-advance { --result: #a4ecb3; --result-bg: #28624a; }
+.outcome-losers { --result: #f7d68b; --result-bg: #5b4a2e; }
+.outcome-out { --result: #ffb1ae; --result-bg: #54333d; }
+
+.results li {
+    flex-wrap: nowrap;
+    min-height: 38px;
+    background: var(--result-bg, var(--row));
+}
+
+.result-name { overflow-wrap: anywhere; }
+.result-label { flex-shrink: 0; color: var(--result, var(--muted)); font-size: .8125rem; }
+
+.schedule-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 14px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: .8125rem;
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 3px 13px; }
+.legend li::before {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--result);
+    vertical-align: 2px;
+    content: "";
+}
+
+.roster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 13px;
+    margin-top: 36px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .8125rem;
+}
+
+.roster h2 { color: var(--cream); font-size: inherit; font-weight: 600; }
+.count { margin-left: 4px; color: var(--muted); font-weight: 400; }
+
+.players {
+    display: flex;
+    flex: 1 1 350px;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-width: 0;
+}
+
+.players li {
+    min-width: min(48px, 100%);
+    padding: 1px 7px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.rules { margin-top: 26px; }
+.rules h2, .server h2 { margin-bottom: 7px; font-size: 1rem; }
+
+.rule-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+}
+
+.rule-card { min-width: 0; color: var(--muted); font-size: .875rem; }
+.rule-card + .rule-card { padding-left: 20px; border-left: 1px solid var(--line); }
+.rule-card h3 { margin-bottom: 4px; color: var(--cream); font-size: .875rem; }
+.rule-card ol { margin: 0; padding-left: 1.4em; }
+.rule-card li + li, .rule-card p + p { margin-top: 4px; }
+.rule-card ol + p { margin-top: 8px; }
+.rule-card strong { color: var(--cream); }
+.provisional { margin-left: 7px; color: var(--muted); font-size: .8125rem; }
+
+.server {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 26px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+}
+
+.server > div { min-width: 0; }
+.server p { color: var(--muted); font-size: .875rem; }
+
+.server code {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--muted);
+    font: .8125rem/1.6 Consolas, "Microsoft YaHei", monospace;
+    overflow-wrap: anywhere;
+}
+
+.sponsor strong { color: var(--cream); font: italic 800 1.18rem/1.15 Arial, sans-serif; }
+
+@media (max-width: 640px) {
+    .page { width: calc(100% - 32px); padding-top: 15px; }
+    .topbar { flex-wrap: wrap; padding-bottom: 9px; }
+    .topbar nav { gap: 4px; }
+    .hero { padding-top: 28px; }
+    .schedule { margin-top: 31px; }
+    .schedule > h2 { margin-bottom: 13px; }
+    .stages { grid-template-columns: 1fr; gap: 16px; }
+    .stage-heading { display: flex; align-items: baseline; gap: 8px; margin-bottom: 5px; text-align: left; }
+    .stage h3 { font-size: 1.2rem; }
+    .stage-card { padding: 10px; }
+    .stage dl div, .results li { min-height: 37px; padding-block: 5px; }
+    .roster { margin-top: 25px; }
+    .rule-grid { grid-template-columns: 1fr; gap: 13px; }
+    .rule-card + .rule-card { padding: 11px 0 0; border: 0; border-top: 1px solid var(--line); }
+}
+</style>
+<script src="./dp2-players.js" defer></script>
+<script src="./dp2-results.js" defer></script>
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <div class="brand"><span class="logo" aria-hidden="true">dp.</span><span class="brand-name">第二届 DP 德州联赛</span></div>
+        <nav aria-label="赛季导航">
+            <a href="./dp1.html">S1 赛果</a>
+            <a href="./dp2.html">S2 报名海报</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="title">
+            <h1 id="title">S2 <span data-page-title>比赛赛程</span></h1>
+            <div class="champion">
+                <h2><span class="champion-mark" aria-hidden="true">♔</span>S2 赌王</h2>
+                <p class="champion-name" data-champion>冠军尚未决出</p>
+            </div>
+            <div class="hero-meta">
+                <p data-tournament-status>报名中</p>
+                <p class="date">开赛日期 <b data-tournament-date>待公布</b></p>
+            </div>
+        </section>
+
+        <section class="schedule" aria-labelledby="schedule-title">
+            <h2 id="schedule-title" data-schedule-title>赛程安排</h2>
+            <ol class="stages" role="list">
+                <li class="stage" data-round="group">
+                    <div class="stage-heading"><p class="round">第一轮</p><h3>小组赛</h3></div>
+                    <div class="stage-card">
+                        <dl>
+                            <div><dt>分组与对阵</dt><dd data-round-detail="matchups">待定</dd></div>
+                            <div><dt>晋级名额</dt><dd data-round-detail="advanceSlots">待定</dd></div>
+                        </dl>
+                        <ul class="results" aria-label="小组赛赛果" role="list" hidden></ul>
+                    </div>
+                </li>
+                <li class="stage" data-round="losers">
+                    <div class="stage-heading"><p class="round">第二轮</p><h3>败者组</h3></div>
+                    <div class="stage-card">
+                        <dl>
+                            <div><dt>败者组人数</dt><dd data-round-detail="entrants">待定</dd></div>
+                            <div><dt>晋级名额</dt><dd data-round-detail="advanceSlots">待定</dd></div>
+                        </dl>
+                        <ul class="results" aria-label="败者组赛果" role="list" hidden></ul>
+                    </div>
+                </li>
+                <li class="stage" data-round="final">
+                    <div class="stage-heading"><p class="round">第三轮</p><h3>决赛</h3></div>
+                    <div class="stage-card">
+                        <dl>
+                            <div><dt>决赛人数</dt><dd data-round-detail="entrants">待定</dd></div>
+                            <div><dt>决赛名单</dt><dd>待公布</dd></div>
+                        </dl>
+                        <ul class="results" aria-label="决赛赛果" role="list" hidden></ul>
+                    </div>
+                </li>
+            </ol>
+            <div class="schedule-meta">
+                <ul class="legend" aria-label="赛果颜色图例" role="list">
+                    <li class="outcome-advance">绿色 · 晋级 / 冠军</li>
+                    <li class="outcome-losers">黄色 · 进入败者组</li>
+                    <li class="outcome-out">红色 · 淘汰 / 退赛</li>
+                </ul>
+                <p data-registration-note>分组和各轮名额将在报名结束后确认。</p>
+            </div>
+        </section>
+
+        <aside class="roster" aria-labelledby="lineup">
+            <h2 id="lineup">报名名单 <b class="count" data-player-count hidden></b></h2>
+            <ul class="players" data-player-list aria-labelledby="lineup" role="list"></ul>
+            <p data-player-message>报名名单暂不可用</p>
+        </aside>
+
+        <section class="rules" aria-labelledby="rules-title">
+            <h2 id="rules-title">比赛规则</h2>
+            <div class="rule-grid">
+                <div class="rule-card">
+                    <h3>三轮赛制</h3>
+                    <ol>
+                        <li>第一轮小组赛，淘汰<span data-rule-losers>选手进入败者组（人数待定）</span></li>
+                        <li>第二轮败者组，晋级<span data-rule-advance>人数待定</span></li>
+                        <li>第三轮进行最终决赛</li>
+                    </ol>
+                    <p>尊重大部分选手时间，没能参加的选手只能下次了。🙏</p>
+                    <p>比赛日期：<span data-tournament-date>待公布</span></p>
+                </div>
+                <div class="rule-card">
+                    <h3>淘汰与冠军奖励</h3>
+                    <p>同桌竞技，积分归零即淘汰。<span class="provisional">暂定</span><br>留到最后，就是冠军。</p>
+                    <p>冠军奖励为 <strong>S2 赌王称号</strong> + <strong>50 元 KFC 套餐</strong>。</p>
+                    <p>本次奖励由 <strong>nico</strong> 赞助，特别感谢！</p>
+                    <p>蝉联 S1、S2 为 <strong>S1S2 赌王</strong>。报名免费。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="server" aria-labelledby="server-title">
+        <div>
+            <h2 id="server-title">专用比赛服务器</h2>
+            <p>皇家德州扑克 · 最少下注 100 · 仅保留 10、J、Q、K、A · 仅支持命令行</p>
+            <code aria-label="启动命令">./client -h 182.38.178.21 -n {你的名字}</code>
+        </div>
+        <div class="sponsor"><p>服务器支持和技术支持</p><strong>miko</strong></div>
+    </footer>
+</div>
+</body>
+</html>
