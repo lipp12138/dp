@@ -1,180 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh">
 <head>
-<meta charset="utf-8">
-<title>报名表</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>德州扑克联赛</title>
+
 <style>
-  body {
+body {
     margin: 0;
-    background: linear-gradient(135deg, #0f172a, #1e293b);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial;
+    background: #0f172a;
+    font-family: "Segoe UI", Arial;
     color: #fff;
-  }
+    display: flex;
+    justify-content: center;
+}
 
-  .wrap {
-    width: 680px;
-    margin: 80px auto;
-  }
-
-  .title {
-    font-size: 26px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    letter-spacing: 1px;
-  }
-
-  .card {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-  }
-
-  table {
+.container {
     width: 100%;
-    border-collapse: collapse;
-  }
+    max-width: 1200px;
+    padding: 30px 20px;
+}
 
-  thead {
-    background: rgba(255,255,255,0.08);
-  }
-
-  th {
-    padding: 14px;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #cbd5f5;
-    text-align: left;
-  }
-
-  td {
-    padding: 16px 14px;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    font-size: 15px;
-  }
-
-  tbody tr {
-    transition: all 0.2s ease;
-  }
-
-  tbody tr:hover {
-    background: rgba(255,255,255,0.08);
-    transform: scale(1.01);
-  }
-
-  .id {
-    width: 100px;
+h1 {
     text-align: center;
-    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.flow {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.column {
+    flex: 1;
+}
+
+.stage-title {
+    text-align: center;
+    margin-bottom: 10px;
     color: #38bdf8;
-  }
+}
 
-  .name {
-    font-weight: 500;
-  }
+.card {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 12px;
+}
 
-  .game {
-    color: #a5b4fc;
-  }
+.player {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.win { background: rgba(34,197,94,0.2); }
+.lose { background: rgba(251,191,36,0.2); }
+.out { background: rgba(239,68,68,0.2); }
+
 </style>
 </head>
 
 <body>
 
-<div class="wrap">
-  <div class="title">dp德州（S1） 报名名单</div>
+<div class="container">
 
-  <div class="card">
-    <table>
-      <thead>
-        <tr>
-          <th class="id">#</th>
-          <th>QQ昵称</th>
-          <th>dp昵称</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="id">01</td>
-          <td class="name">兔子家的一朵花</td>
-          <td class="game">兔子家的一朵花</td>
-        </tr>
-        <tr>
-          <td class="id">02</td>
-          <td class="name">golang界摸鱼第一人埃尔德</td>
-          <td class="game">mai</td>
-		  <td class="game"></td>
-        </tr>
-        <tr>
-          <td class="id">03</td>
-          <td class="name">PA</td>
-          <td class="game">PA</td>
-		  <td class="game"></td>
-        </tr>
-		<tr>
-          <td class="id">04</td>
-          <td class="name">今晚打老虎</td>
-          <td class="game">今晚打老虎</td>
-		  <td class="game"></td>
-        </tr>
-		<tr>
-          <td class="id">05</td>
-          <td class="name">赌神</td>
-          <td class="game">赌神</td>
-        </tr>
-		<tr>
-          <td class="id">06</td>
-          <td class="name">让我看看谁的括约肌没有闭合</td>
-          <td class="game">括约肌</td>
-        </tr>
-		<tr>
-          <td class="id">07</td>
-          <td class="name">dp.Key</td>
-          <td class="game">大爱仙尊</td>
-        </tr>
-		
-		<tr>
-          <td class="id">08</td>
-          <td class="name">彬哥搞基大队</td>
-          <td class="game">fdst</td>
-        </tr>
-		
-		<tr>
-          <td class="id">09(场地赞助)</td>
-          <td class="name">miko</td>
-          <td class="game">miko</td>
-        </tr>
-		<tr>
-          <td class="id">10</td>
-          <td class="name">nico</td>
-          <td class="game">nico</td>
-        </tr>
-		<tr>
-          <td class="id">11</td>
-          <td class="name">甜心教主</td>
-          <td class="game">甜心教主</td>
-        </tr>
-				<tr>
-          <td class="id">12</td>
-          <td class="name">deepseek</td>
-          <td class="game">deepseek</td>
-        </tr>
-		<tr>
-          <td class="id">13</td>
-          <td class="name">李是谁</td>
-          <td class="game">李是谁</td>
-        </tr>
-		</tr>
-		<tr>
-          <td class="id">14</td>
-          <td class="name">Tom</td>
-          <td class="game">Tom</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<h1>dp德州联赛（S1）</h1>
+
+<!-- 冠军 -->
+<div style="text-align:center;margin-bottom:20px;">
+<div style="font-size:22px;color:#facc15;">🏆 赌王</div>
+<div style="margin-top: 10px;
+    display: inline-block;
+    padding: 13px 42px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #facc15, #f59e0b);
+    color: #000;
+    font-size: 21px;
+    font-weight: bold;">
+赌神
+</div>
+</div>
+
+<!-- 报名 -->
+<div style="margin-bottom:20px;">
+<div style="color:#93c5fd;margin-bottom:6px;">报名名单：<span style="color:#fff;    font-size: 14px">兔子家的一朵花、golang界摸鱼第一人埃尔德（mai）、PA、今晚打老虎、赌神、括约肌、dp.Key(大爱仙尊)、彬哥搞基大队(fdst)、miko、nico、甜心教主、deepseek、李是谁、Tom</span></div>
+<div style="color:#93c5fd;margin-bottom:6px;">场地支持和裁判：<span style="color:#fff;">miko</span></div>
+
+</div>
+
+<!-- 流程 -->
+<div class="flow">
+
+<div class="column">
+<div class="stage-title">小组赛</div>
+<div class="card">
+<div class="player win">今晚打老虎</div>
+<div class="player lose">Tom</div>
+<div class="player win">fdst</div>
+<div class="player lose">甜心教主</div>
+<div class="player lose">deepseek</div>
+<div class="player win">括约肌</div>
+<div class="player win">赌神</div>
+<div class="player lose">大爱仙尊</div>
+<div class="player lose">PA</div>
+</div>
+</div>
+
+<div class="column">
+<div class="stage-title">败者组</div>
+<div class="card">
+<div class="player win">PA</div>
+<div class="player win">甜心教主</div>
+<div class="player out">deepseek(自行退出)</div>
+<div class="player out">Tom</div>
+<div class="player out">大爱仙尊</div>
+</div>
+</div>
+
+<div class="column">
+<div class="stage-title">决赛</div>
+<div class="card">
+<div class="player ">今晚打老虎</div>
+<div class="player">fdst</div>
+<div class="player">括约肌</div>
+<div class="player  win">赌神</div>
+<div class="player">甜心教主</div>
+<div class="player">PA</div>
+</div>
+</div>
+
+</div>
+
+<!-- 规则 -->
+<div style="margin-top:30px;">
+<div style="color:#93c5fd;margin-bottom:6px;">比赛规则</div>
+<div style="line-height:1.8;font-size: 12px;">
+1. 第一轮小组赛，淘汰5人进入败者组<br>
+2. 第二轮败者组，晋级2人<br>
+3. 第三轮进行最终决赛<br>
+尊重大部分选手时间，没能参加的选手只能下次了。🙏<br>
+比赛日期：2026.4.17
+</div>
+</div>
+
 </div>
 
 </body>
