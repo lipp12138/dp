@@ -15,6 +15,7 @@ const dp2Players = [
     "Key",
     "nico",
     "林傲天",
+    "wei",
 ];
 
 const playerList = document.querySelector("[data-player-list]");
