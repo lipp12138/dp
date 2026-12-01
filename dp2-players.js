@@ -14,6 +14,7 @@ const dp2Players = [
     "诗歌剧",
     "Key",
     "nico",
+    "林傲天",
 ];
 
 const playerList = document.querySelector("[data-player-list]");
