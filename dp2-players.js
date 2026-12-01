@@ -13,6 +13,7 @@ const dp2Players = [
     "BDsnake",
     "诗歌剧",
     "Key",
+    "nico",
 ];
 
 const playerList = document.querySelector("[data-player-list]");
