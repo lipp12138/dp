@@ -47,6 +47,42 @@ header{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px}
 .roster-message{margin:0;font-size:14px}
 @media(max-width:760px){.players-dense li{min-height:29px;padding:3px 4px;font-size:16px}.players-dense .long-name{font-size:13px}}
 @media(max-width:520px){header{grid-template-columns:1fr auto}.season-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}}
+.hero-visual{position:relative;display:grid;place-items:center;min-width:0}
+.hero-visual .art{height:auto}
+.registration-ticket{
+  position:absolute;
+  inset-inline-end:1%;
+  inset-block-end:5%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:7px 15px 9px;
+  border:1px solid #f7ffc7;
+  border-radius:3px;
+  background:#efffa0;
+  color:var(--deep);
+  box-shadow:3px 5px 0 #0c281f,0 9px 16px #09271d70;
+  font-size:clamp(32px,4.4vw,44px);
+  font-weight:900;
+  letter-spacing:.08em;
+  line-height:1.1;
+  white-space:nowrap;
+  transform:rotate(-6deg);
+}
+.registration-ticket span{padding-inline-end:9px;border-inline-end:1px dashed #143b2e55;font:.62em/1 Georgia,serif}
+@media(min-width:761px) and (max-height:710px){
+  .hero-visual{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .registration-ticket{position:static;font-size:clamp(27px,3.6vw,34px);transform:rotate(-4deg)}
+}
+@media(max-width:760px){
+  .registration-ticket{inset-inline-end:0;inset-block-end:1%;gap:6px;padding:5px 9px 6px;font-size:clamp(22px,4vw,30px)}
+  .registration-ticket span{padding-inline-end:5px}
+}
+@media(max-width:760px) and (max-height:740px){
+  .hero-meta{min-height:36px}
+  .hero-visual{position:absolute;inset-inline-end:0;inset-block-end:1px}
+  .registration-ticket{position:static;transform:none}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 @media print{@page{size:A4 landscape;margin:0}body{padding:0;height:210mm;min-height:0;background:var(--green)}.poster{width:297mm;height:210mm;min-height:0;max-width:none;max-height:none;border:0;box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important}}
 </style>
@@ -61,6 +97,7 @@ header{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px}
 </header>
 <section class="hero" aria-labelledby="title">
 <div><p class="kicker">DP POKER LEAGUE / SECOND SEASON</p><div class="hero-heading"><span class="season-number" aria-label="S2 第二赛季">S2</span><h1 id="title">第二届 DP<br><span>德州联赛</span></h1></div><div class="hero-meta"><div class="event-date" aria-label="海报日期"><strong><time datetime="2026-11-30">2026.11.30</time></strong></div><p class="slogan">这一桌，<b>谁来封王？</b></p></div></div>
+<div class="hero-visual">
 <svg class="art" viewBox="0 0 380 280" aria-hidden="true">
 <defs><filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="9" stdDeviation="7" flood-color="#051e15" flood-opacity=".5"/></filter><path id="spade" d="M0-42C-12-25-42-8-42 13C-42 36-14 42-3 22C-3 36-9 46-18 52H18C9 46 3 36 3 22C14 42 42 36 42 13C42-8 12-25 0-42Z"/></defs>
 <ellipse cx="197" cy="161" rx="162" ry="97" fill="none" stroke="#a2bd8250" transform="rotate(-12 197 161)"/>
@@ -71,6 +108,8 @@ header{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px}
 <g transform="translate(315 52) rotate(12)"><circle r="37" fill="#e0ef8b"/><circle r="31" fill="none" stroke="#143b2e"/><text y="9" text-anchor="middle" font-family="Georgia,serif" font-size="29" font-weight="700" fill="#143b2e">S2</text></g>
 <path d="M71 57l-13-8m20-2-4-13M54 70l-12-1M331 149v12m-6-6h12" fill="none" stroke="#e0ef8b" stroke-width="1.5" stroke-linecap="round"/>
 </svg>
+<strong class="registration-ticket"><span aria-hidden="true">♠</span>报名中</strong>
+</div>
 </section>
 <section class="roster" aria-labelledby="lineup">
 <div class="roster-label"><h2 id="lineup">已报名选手 <b data-player-count hidden></b></h2><span>THE LINEUP</span></div>

@@ -11,6 +11,8 @@ const dp2Players = [
     "冷茶",
     "yus",
     "BDsnake",
+    "诗歌剧",
+    "Key",
 ];
 
 const playerList = document.querySelector("[data-player-list]");
