@@ -20,6 +20,8 @@ const dp2Players = [
     "AA",
     "甜心教主",
     "田鸡",
+    "Spasmotika",
+    "Basterado",
 ];
 
 const playerList = document.querySelector("[data-player-list]");
