@@ -260,7 +260,7 @@ body {
     border-top: 1px solid var(--line);
 }
 
-.server > div { min-width: 0; }
+.server > div { flex: 1 1 340px; min-width: 0; }
 .server p { color: var(--muted); font-size: .875rem; }
 
 .server code {
@@ -271,7 +271,37 @@ body {
     overflow-wrap: anywhere;
 }
 
-.sponsor strong { color: var(--cream); font: italic 800 1.18rem/1.15 Arial, sans-serif; }
+.sponsors {
+    display: grid;
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-inline-start: auto;
+}
+
+.server .sponsors-heading {
+    align-self: center;
+    margin: 0 6px 0 0;
+    color: var(--cream);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+}
+
+.sponsor {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 62px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+}
+
+.sponsor-label, .sponsor-role { color: var(--muted); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; }
+.sponsor-name { display: flex; align-items: baseline; gap: 7px; }
+.sponsor strong { color: var(--mint); font: italic 800 1.75rem/1 Arial, sans-serif; }
+.sponsor-prize strong { color: var(--gold); }
 
 @media (max-width: 640px) {
     .page { width: calc(100% - 32px); padding-top: 15px; }
@@ -288,6 +318,10 @@ body {
     .roster { margin-top: 25px; }
     .rule-grid { grid-template-columns: 1fr; gap: 13px; }
     .rule-card + .rule-card { padding: 11px 0 0; border: 0; border-top: 1px solid var(--line); }
+    .sponsors { width: 100%; gap: 6px; }
+    .server .sponsors-heading { margin-inline-end: 2px; font-size: 0.875rem; }
+    .sponsor { padding-inline: 9px; }
+    .sponsor-label, .sponsor-role { font-size: 0.6875rem; }
 }
 </style>
 <script src="./dp2-players.js" defer></script>
@@ -384,7 +418,6 @@ body {
                     <h3>淘汰与冠军奖励</h3>
                     <p>同桌竞技，积分归零即淘汰。<span class="provisional">暂定</span><br>留到最后，就是冠军。</p>
                     <p>冠军奖励为 <strong>S2 赌王称号</strong> + <strong>50 元 KFC 套餐</strong>。</p>
-                    <p>本次奖励由 <strong>nico</strong> 赞助，特别感谢！</p>
                     <p>蝉联 S1、S2 为 <strong>S1S2 赌王</strong>。报名免费。</p>
                 </div>
             </div>
@@ -397,7 +430,17 @@ body {
             <p>皇家德州扑克 · 最少下注 100 · 仅保留 10、J、Q、K、A · 仅支持命令行</p>
             <code aria-label="启动命令">./client -h 182.38.178.21 -n {你的名字}</code>
         </div>
-        <div class="sponsor"><p>服务器支持和技术支持</p><strong>miko</strong></div>
+        <section class="sponsors" aria-labelledby="thanks-title">
+            <h2 id="thanks-title" class="sponsors-heading">感谢</h2>
+            <div class="sponsor">
+                <span class="sponsor-label">服务器与技术支持</span>
+                <span class="sponsor-name"><strong>miko</strong></span>
+            </div>
+            <div class="sponsor sponsor-prize">
+                <span class="sponsor-label">本次奖品由</span>
+                <span class="sponsor-name"><strong>nico</strong><span class="sponsor-role">赞助</span></span>
+            </div>
+        </section>
     </footer>
 </div>
 </body>
