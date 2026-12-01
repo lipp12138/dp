@@ -19,6 +19,7 @@ const dp2Players = [
     "undefined",
     "AA",
     "甜心教主",
+    "田鸡",
 ];
 
 const playerList = document.querySelector("[data-player-list]");
