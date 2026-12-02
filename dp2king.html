@@ -123,18 +123,17 @@ body {
 .schedule-intro { color: var(--muted); font-size: .9375rem; }
 .schedule-intro strong { color: var(--gold); }
 .opening-draw { margin: 20px 0 26px; }
-.draw-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
-.draw-heading h3 { font-size: 1rem; }
-.draw-heading p, .draw-note { color: var(--muted); font-size: .8125rem; }
-.draw-note { margin-top: 8px; color: var(--gold); }
-.draw-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.draw-heading { margin-bottom: 10px; font-size: 1rem; }
+.draw-note { margin-top: 8px; color: var(--gold); font-size: .8125rem; }
+.draw-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
 .draw-table { min-width: 0; }
 .draw-table h3 { color: var(--mint); font-size: 1rem; }
 .draw-table h3, .flow-map .stage-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
 .game-number { margin-inline-start: auto; color: var(--gold); font-size: .8125rem; font-weight: 700; white-space: nowrap; }
 .draw-table ul { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
-.draw-table li { padding: 5px 8px; border-radius: 4px; background: var(--row); overflow-wrap: anywhere; }
-.unassigned { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.draw-table li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 8px; padding: 5px 8px; border-radius: 4px; background: var(--result-bg, var(--row)); }
+.draw-pending { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+.unassigned:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
 .unassigned h3 { color: var(--muted); font-size: .875rem; }
 
 .legend, .results, .players {
@@ -300,6 +299,7 @@ body {
     font-size: .8125rem;
 }
 
+.roster[hidden] { display: none; }
 .roster h2 { color: var(--cream); font-size: inherit; font-weight: 600; }
 .count { margin-left: 4px; color: var(--muted); font-weight: 400; }
 
@@ -475,16 +475,16 @@ body {
 
         <section class="schedule" aria-labelledby="schedule-title">
             <h2 id="schedule-title" data-schedule-title>赛程安排</h2>
-            <p class="schedule-intro">18 人参赛 · 两轮资格赛 · <strong>6 人同桌决赛</strong> · 共 3 轮、7 局</p>
+            <p class="schedule-intro">两轮资格赛 · <strong>6 人同桌决赛</strong> · 共 3 轮、7 局</p>
 
             <section class="opening-draw" aria-labelledby="draw-title">
-                <div class="draw-heading"><h3 id="draw-title">首轮分组</h3><p>18 位参赛选手 · A、B、C 组各 6 人</p></div>
+                <h3 id="draw-title" class="draw-heading">首轮分组与赛果</h3>
                 <div class="draw-tables" data-draw-tables></div>
-                <div class="unassigned">
-                    <h3 id="unassigned-title">未分组或未进群<span data-unassigned-count></span></h3>
+                <div class="unassigned" data-unassigned hidden>
+                    <h3 id="unassigned-title">未分组名单<span data-unassigned-count></span></h3>
                     <ul class="players" data-unassigned-list aria-labelledby="unassigned-title" role="list"></ul>
                 </div>
-                <p class="draw-note" data-draw-note hidden>报名名单已变动，请核对首轮桌次和后续赛程人数。</p>
+                <p class="draw-note" data-draw-note hidden>请核对首轮分组名单。</p>
                 <noscript>请启用 JavaScript 查看分桌名单。</noscript>
             </section>
 
@@ -500,11 +500,10 @@ body {
                     <article class="stage stage-card flow-opening" data-round="group">
                         <div class="stage-heading"><p class="round">第 1 轮</p><h4 aria-label="第 1 轮资格赛">首轮资格赛</h4><span class="game-number">第 1–3 局</span></div>
                         <dl>
-                            <div><dt>18 人 · 3 桌</dt><dd data-round-detail="matchups">A、B、C 组各 6 人</dd></div>
+                            <div><dt>计划 18 人 · 3 桌</dt><dd data-round-detail="matchups">A、B、C 组各 6 人</dd></div>
                             <div><dt>每桌头名</dt><dd class="flow-advance" data-round-detail="advanceSlots">3 人直进总决赛</dd></div>
-                            <div><dt>其余选手</dt><dd class="flow-next">15 人进入第 2 轮</dd></div>
+                            <div><dt>其余选手</dt><dd class="flow-next">15 人进入败者组</dd></div>
                         </dl>
-                        <ul class="results" aria-label="首轮资格赛赛果" role="list" hidden></ul>
                     </article>
 
                     <div class="flow-arrow flow-arrow-next" aria-hidden="true"></div>
@@ -512,7 +511,7 @@ body {
                     <article class="stage stage-card flow-qualifier" data-round="secondQualifier">
                         <div class="stage-heading"><p class="round">第 2 轮</p><h4 aria-label="第 2 轮资格赛">第二轮资格赛</h4><span class="game-number">第 4–6 局</span></div>
                         <dl>
-                            <div><dt>15 人 · 3 桌</dt><dd data-round-detail="entrants">重新抽签，每桌 5 人</dd></div>
+                            <div><dt>败者组 · 15 人 · 3 桌</dt><dd data-round-detail="entrants">重新抽签，每桌 5 人</dd></div>
                             <div><dt>每桌头名</dt><dd class="flow-advance" data-round-detail="advanceSlots">3 人进总决赛</dd></div>
                             <div><dt>其余选手</dt><dd class="flow-eliminated">12 人淘汰</dd></div>
                         </dl>
@@ -535,14 +534,14 @@ body {
             <div class="schedule-meta">
                 <ul class="legend" aria-label="赛果颜色图例" role="list">
                     <li class="outcome-advance">绿色 · 晋级 / 冠军</li>
-                    <li class="outcome-next">黄色 · 进入第 2 轮</li>
+                    <li class="outcome-next">黄色 · 进入败者组</li>
                     <li class="outcome-out">红色 · 淘汰 / 退赛</li>
                 </ul>
                 <p data-registration-note>开赛时间待公布。</p>
             </div>
         </section>
 
-        <aside class="roster" aria-labelledby="lineup">
+        <aside class="roster" aria-labelledby="lineup" data-registration-roster hidden>
             <h2 id="lineup">报名名单 <b class="count" data-player-count hidden></b></h2>
             <ul class="players" data-player-list aria-labelledby="lineup" role="list"></ul>
             <p data-player-message>报名名单暂不可用</p>
@@ -583,7 +582,7 @@ body {
                 <h2 id="thanks-title" class="sponsors-heading">感谢</h2>
                 <div class="sponsor">
                     <span class="sponsor-label">服务器与技术支持</span>
-                    <span class="sponsor-name support-names"><strong>miko</strong> <strong>牛油果</strong> <strong>赌神</strong></span>
+                    <span class="sponsor-name support-names"><strong>miko</strong> <strong>牛油果</strong> <strong>赌神</strong> <strong>PA</strong></span>
                 </div>
                 <div class="sponsor sponsor-prize">
                     <span class="sponsor-label">本次奖品由</span>
