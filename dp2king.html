@@ -122,7 +122,7 @@ body {
 .schedule > h2 { margin-bottom: 6px; font-size: 1.125rem; }
 .schedule-intro { color: var(--muted); font-size: .9375rem; }
 .schedule-intro strong { color: var(--gold); }
-.opening-draw { margin: 20px 0 26px; }
+.table-draw { margin: 20px 0 26px; }
 .draw-heading { margin-bottom: 10px; font-size: 1rem; }
 .draw-note { margin-top: 8px; color: var(--gold); font-size: .8125rem; }
 .draw-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
@@ -476,7 +476,16 @@ body {
             <h2 id="schedule-title" data-schedule-title>赛程安排</h2>
             <p class="schedule-intro">两轮资格赛 · <strong>6 人同桌决赛</strong> · 共 3 轮、7 局</p>
 
-            <section class="opening-draw" aria-labelledby="draw-title">
+            <section class="table-draw" aria-labelledby="lower-draw-title">
+                <h3 id="lower-draw-title" class="draw-heading">败者组分桌与赛果</h3>
+                <div class="draw-tables" data-lower-draw-tables></div>
+                <div class="unassigned" data-lower-unassigned hidden>
+                    <h3 id="lower-unassigned-title">败者组未分组名单<span data-unassigned-count></span></h3>
+                    <ul class="players" data-unassigned-list aria-labelledby="lower-unassigned-title" role="list"></ul>
+                </div>
+            </section>
+
+            <section class="table-draw" aria-labelledby="draw-title">
                 <h3 id="draw-title" class="draw-heading">首轮分组与赛果</h3>
                 <div class="draw-tables" data-draw-tables></div>
                 <div class="unassigned" data-unassigned hidden>
@@ -499,9 +508,9 @@ body {
                     <article class="stage stage-card flow-opening" data-round="group">
                         <div class="stage-heading"><p class="round">第 1 轮</p><h4 aria-label="第 1 轮资格赛">首轮资格赛</h4><span class="game-number">第 1–3 局</span></div>
                         <dl>
-                            <div><dt>计划 18 人 · 3 桌</dt><dd data-round-detail="matchups">A、B、C 组各 6 人</dd></div>
+                            <div><dt>19 人 · 3 组</dt><dd data-round-detail="matchups">A、B 组各 6 人，C 组 7 人</dd></div>
                             <div><dt>每桌头名</dt><dd class="flow-advance" data-round-detail="advanceSlots">3 人直进总决赛</dd></div>
-                            <div><dt>其余选手</dt><dd class="flow-next">15 人进入败者组</dd></div>
+                            <div><dt>其余选手</dt><dd class="flow-next">16 人进入败者组</dd></div>
                         </dl>
                     </article>
 
@@ -510,9 +519,9 @@ body {
                     <article class="stage stage-card flow-qualifier" data-round="secondQualifier">
                         <div class="stage-heading"><p class="round">第 2 轮</p><h4 aria-label="第 2 轮资格赛">第二轮资格赛</h4><span class="game-number">第 4–6 局</span></div>
                         <dl>
-                            <div><dt>败者组 · 15 人 · 3 桌</dt><dd data-round-detail="entrants">重新抽签，每桌 5 人</dd></div>
+                            <div><dt>败者组 · 16 人 · 3 桌</dt><dd data-round-detail="entrants">A 组已赛，其余选手待分组</dd></div>
                             <div><dt>每桌头名</dt><dd class="flow-advance" data-round-detail="advanceSlots">3 人进总决赛</dd></div>
-                            <div><dt>其余选手</dt><dd class="flow-eliminated">12 人淘汰</dd></div>
+                            <div><dt>其余选手</dt><dd class="flow-eliminated">13 人淘汰</dd></div>
                         </dl>
                         <ul class="results" aria-label="第二轮资格赛赛果" role="list" hidden></ul>
                     </article>
@@ -553,7 +562,7 @@ body {
                     <h3>开桌与抽签</h3>
                     <ol>
                         <li>每次开新桌都发等量初始积分。每手结算后，积分归零的选手同时下桌，最后留在桌上的人是该桌头名。</li>
-                        <li>两轮资格赛每桌各取 1 个决赛名额。首轮未晋级的 15 人重新抽签，分成 3 桌，每桌 5 人。</li>
+                        <li>两轮资格赛每桌各取 1 个决赛名额。首轮未晋级的 16 人进入败者组。</li>
                         <li>一桌完整比赛计 1 局。支持多桌时，同一轮可以并行开打。只有一桌时，按局号依次开打。</li>
                     </ol>
                     <p><strong>总决赛</strong>由两轮资格赛的 6 位桌冠军同桌决出，积分归零即淘汰，最后留在桌上的人夺冠。</p>
