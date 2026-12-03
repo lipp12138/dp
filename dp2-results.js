@@ -1,5 +1,6 @@
 // S2 赛程与赛果。状态可填「报名中」「比赛中」「已结束」。
 // 首轮各桌的 players 留空时显示「待定」。已有名单时可先填 name，赛后再填 outcome。
+// name 使用报名名。需要显示简称时可填 displayName。
 // outcome 可填「晋级总决赛」「进入败者组」「晋级」「淘汰」「退赛」「冠军」。
 const dp2Results = {
     status: "比赛中",
@@ -19,7 +20,17 @@ const dp2Results = {
                     { name: "牛油果", outcome: "进入败者组" },
                 ],
             },
-            { label: "B 组", players: [] },
+            {
+                label: "B 组",
+                players: [
+                    { name: "甜心教主", outcome: "进入败者组" },
+                    { name: "miko", outcome: "进入败者组" },
+                    { name: "BDsnake", outcome: "进入败者组" },
+                    { name: "Key", outcome: "进入败者组" },
+                    { name: "fff", outcome: "晋级总决赛" },
+                    { name: "Spasmotika", displayName: "Spa", outcome: "进入败者组" },
+                ],
+            },
             { label: "C 组", players: [] },
         ],
     },
@@ -36,13 +47,13 @@ const outcomeClasses = {
     "冠军": "outcome-advance",
 };
 
-function createResultEntry({ name, outcome }) {
+function createResultEntry({ name, displayName = name, outcome }) {
     const entry = document.createElement("li");
     const playerName = document.createElement("span");
     const resultLabel = document.createElement("span");
     if (Object.hasOwn(outcomeClasses, outcome)) entry.classList.add(outcomeClasses[outcome]);
     playerName.className = "result-name";
-    playerName.textContent = name;
+    playerName.textContent = displayName;
     resultLabel.className = "result-label";
     resultLabel.textContent = outcome || "待定";
     entry.append(playerName, resultLabel);
