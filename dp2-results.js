@@ -28,7 +28,7 @@ const dp2Results = {
                     { name: "BDsnake", outcome: "进入败者组" },
                     { name: "Key", outcome: "进入败者组" },
                     { name: "fff", outcome: "晋级总决赛" },
-                    { name: "Spasmotika", displayName: "Spa", outcome: "进入败者组" },
+                    { name: "Spasmotika", outcome: "进入败者组" },
                 ],
             },
             {
@@ -54,6 +54,16 @@ const dp2Results = {
                 label: "A 组",
                 names: ["牛的", "BDsnake", "甜心教主", "AA", "林傲天", "冷茶"],
                 winner: "林傲天",
+            },
+            {
+                label: "B 组",
+                names: ["Spasmotika", "PA", "Basterado", "wei", "Key"],
+                winner: "Basterado",
+            },
+            {
+                label: "C 组",
+                names: ["诗歌剧", "赌神", "牛油果", "miko", "田鸡"],
+                winner: "赌神",
             },
         ],
     },
@@ -85,6 +95,10 @@ function createResultEntry({ name, displayName = name, outcome, showOutcome = tr
     return entry;
 }
 
+function isFinalQualifier({ outcome, showOutcome = true }) {
+    return showOutcome && outcome === "晋级总决赛";
+}
+
 function renderUnassigned(container, names) {
     if (!container) return;
 
@@ -96,6 +110,21 @@ function renderUnassigned(container, names) {
     }
     container.querySelector("[data-unassigned-count]").textContent = `（${names.length} 人）`;
     container.hidden = names.length === 0;
+}
+
+function renderFinalSeatList(list, seats, seatCount) {
+    for (let index = 0; index < seatCount; index++) {
+        const { label = "—", name } = seats[index] ?? {};
+        const entry = document.createElement("li");
+        const source = document.createElement("span");
+        source.className = "seat-source";
+        const player = document.createElement("span");
+        source.textContent = label;
+        player.textContent = name || "待确认";
+        if (!name) entry.className = "seat-pending";
+        entry.append(player, source);
+        list.append(entry);
+    }
 }
 
 document.querySelector("[data-tournament-status]").textContent = dp2Results.status;
@@ -110,23 +139,61 @@ document.querySelector("[data-registration-roster]").hidden = !registrationOpen;
 function renderDrawTables(container, tables, firstGame) {
     for (const [index, { label, players }] of tables.entries()) {
         const table = document.createElement("article");
-        table.className = "stage-card draw-table";
-        const heading = document.createElement("h3");
+        table.className = "match-card";
+        const header = document.createElement("header");
+        header.className = "match-heading";
+        const tableTitle = document.createElement("span");
+        tableTitle.className = "match-table-title";
+        const heading = document.createElement("strong");
+        heading.textContent = label;
         const game = document.createElement("span");
-        game.className = "game-number";
+        game.className = "match-game";
         game.textContent = `第 ${firstGame + index} 局`;
-        heading.append(`${label} `, game);
-        table.append(heading);
-        if (players.length) {
+        tableTitle.append(heading, game);
+        header.append(tableTitle);
+        table.append(header);
+
+        const qualifier = players.find(isFinalQualifier);
+        const remainingPlayers = players.filter(player => player !== qualifier);
+        const otherOutcome = remainingPlayers[0]?.outcome;
+        const sharedOutcome = otherOutcome && remainingPlayers.every(({ outcome, showOutcome = true }) =>
+            showOutcome && outcome === otherOutcome);
+
+        if (sharedOutcome) {
+            const outcome = document.createElement("span");
+            outcome.className = "match-outcome";
+            if (Object.hasOwn(outcomeClasses, otherOutcome)) outcome.classList.add(outcomeClasses[otherOutcome]);
+            outcome.textContent = qualifier ? `其余${otherOutcome}` : otherOutcome;
+            header.append(outcome);
+        }
+        if (qualifier) {
+            const lead = document.createElement("div");
+            lead.className = "match-lead";
+            const name = document.createElement("strong");
+            name.className = "result-name";
+            name.textContent = qualifier.displayName ?? qualifier.name;
+            const destination = document.createElement("span");
+            destination.className = "match-destination";
+            destination.textContent = firstGame === 1 ? "直通决赛" : "晋级决赛";
+            lead.append(name, destination);
+            table.append(lead);
+        } else if (!players.some(({ outcome, showOutcome = true }) => showOutcome && outcome)) {
+            const status = document.createElement("span");
+            status.className = "match-status";
+            status.textContent = players.length ? `待赛 · ${players.length} 人` : "分组待定";
+            header.append(status);
+            table.classList.toggle("match-awaiting", players.length > 0);
+        }
+
+        if (remainingPlayers.length) {
             const names = document.createElement("ul");
+            names.className = "match-players";
+            const namesOnly = sharedOutcome || remainingPlayers.every(player => player.showOutcome === false);
+            names.classList.toggle("match-players-compact", namesOnly);
             names.setAttribute("role", "list");
-            names.append(...players.map(createResultEntry));
+            names.append(...remainingPlayers.map(player =>
+                createResultEntry(sharedOutcome ? { ...player, showOutcome: false } : player)));
             table.append(names);
-        } else {
-            const pending = document.createElement("p");
-            pending.className = "draw-pending";
-            pending.textContent = "待定";
-            table.append(pending);
         }
         container.append(table);
     }
@@ -136,17 +203,17 @@ const drawTables = dp2Results.group.tables;
 renderDrawTables(document.querySelector("[data-draw-tables]"), drawTables, 1);
 
 const firstRoundPlayers = drawTables.flatMap(({ players }) => players);
+const displayNames = new Map(firstRoundPlayers.map(({ name, displayName = name }) => [name, displayName]));
+const lowerDraw = dp2Results.secondQualifier.tables;
 const lowerDrawContainer = document.querySelector("[data-lower-draw-tables]");
 if (lowerDrawContainer) {
-    const displayNames = new Map(firstRoundPlayers.map(({ name, displayName }) => [name, displayName]));
-    const lowerDraw = dp2Results.secondQualifier.tables;
     const lowerTables = lowerDraw.map(({ label, names, winner }) => ({
         label,
         players: names.map(name => ({
             name,
             displayName: displayNames.get(name),
             outcome: name === winner ? "晋级总决赛" : "淘汰",
-            showOutcome: Boolean(winner),
+            showOutcome: names.includes(winner),
         })),
     }));
     renderDrawTables(lowerDrawContainer, lowerTables, drawTables.length + 1);
@@ -156,6 +223,26 @@ if (lowerDrawContainer) {
         .filter(({ name, outcome }) => outcome === "进入败者组" && !assignedLowerNames.has(name))
         .map(({ name, displayName = name }) => displayName);
     renderUnassigned(document.querySelector("[data-lower-unassigned]"), unassignedLowerNames);
+}
+
+const finalSeats = document.querySelector("[data-final-seats]");
+if (finalSeats) {
+    const openingSeats = drawTables.map(({ label, players }) => {
+        const qualifier = players.find(isFinalQualifier);
+        return { label, name: displayNames.get(qualifier?.name) };
+    });
+    const lowerSeats = lowerDraw.map(({ label, names, winner }) => ({
+        label,
+        name: names.includes(winner) ? displayNames.get(winner) : undefined,
+    }));
+    const seatsPerRound = drawTables.length;
+    renderFinalSeatList(finalSeats.querySelector("[data-opening-seats]"), openingSeats, seatsPerRound);
+    renderFinalSeatList(finalSeats.querySelector("[data-lower-seats]"), lowerSeats, seatsPerRound);
+    finalSeats.hidden = false;
+
+    const confirmedSeats = [...openingSeats, ...lowerSeats].filter(({ name }) => name).length;
+    document.querySelector("[data-final-seat-count]").textContent = `${confirmedSeats} / ${seatsPerRound * 2}`;
+    document.querySelector("[data-final-progress]").hidden = false;
 }
 
 const assignedPlayers = firstRoundPlayers.map(({ name }) => name);
@@ -189,7 +276,8 @@ for (const stage of document.querySelectorAll("[data-round]")) {
 
     if (!round.players?.length) continue;
     const results = stage.querySelector(".results");
-    stage.querySelector("dl").hidden = true;
+    const overview = stage.querySelector("[data-round-overview]") ?? stage.querySelector("dl");
+    overview.hidden = true;
     results.hidden = false;
 
     results.append(...round.players.map(createResultEntry));

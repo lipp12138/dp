@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101c19">
+<meta name="theme-color" content="#101724">
 <title>第二届 DP 德州联赛 · 比赛赛程</title>
 <style>
 :root {
     color-scheme: dark;
-    --deep: #101c19;
-    --surface: #1b2c27;
-    --row: #14241f;
-    --cream: #f7f8f0;
-    --muted: #aebfb5;
-    --mint: #a1e0cf;
+    --deep: #101724;
+    --surface: #1a2636;
+    --row: #27364a;
+    --cream: #f6f8fc;
+    --muted: #acbad0;
+    --mint: #a8edcd;
     --gold: #f4cf78;
-    --line: #cfebdd24;
+    --line: #b4c9eb29;
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +32,7 @@ body {
 .page {
     width: min(100% - 56px, 1200px);
     margin: 0 auto;
-    padding: 19px 0 52px;
+    padding: 12px 0 42px;
 }
 
 .topbar, .brand, .topbar nav {
@@ -43,13 +43,13 @@ body {
 .topbar {
     justify-content: space-between;
     gap: 6px 16px;
-    padding-bottom: 13px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--line);
 }
 
 .brand { gap: 10px; color: var(--muted); font-size: .8125rem; }
 .logo {
-    color: #b4d5c7;
+    color: #c8d7ec;
     font: italic 900 29px/.9 Arial, sans-serif;
     letter-spacing: -3px;
 }
@@ -66,226 +66,270 @@ body {
 .topbar a:hover, .topbar a:focus-visible { color: var(--cream); text-decoration: underline; }
 
 .hero {
-    padding-top: clamp(30px, 5vw, 51px);
-    text-align: center;
-}
-
-.hero h1 { color: var(--muted); font-size: 1.125rem; font-weight: 600; }
-
-.champion {
     display: grid;
-    justify-items: center;
-    gap: 11px;
-    margin-top: 16px;
-}
-
-.champion h2 {
-    display: flex;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 10px;
-    color: var(--gold);
-    font-size: clamp(1.8rem, 4.2vw, 2.375rem);
-    line-height: 1.16;
+    gap: 2px 12px;
+    padding-top: 8px;
 }
 
-.champion-mark { font: 1.05em/1 Georgia, serif; }
-
-.champion-name {
-    display: inline-block;
-    min-width: 157px;
-    max-width: 100%;
-    padding: 9px 22px;
-    border: 1px solid #ffe4a2;
-    border-radius: 10px;
-    background: linear-gradient(125deg, #f9df93, #eaae4c);
-    box-shadow: 0 5px 15px #080e0b70;
-    color: #35260f;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-.champion .winner { padding-inline: 28px; font-size: clamp(1.3rem, 3.2vw, 1.9rem); }
+.hero h1 { grid-area: 1 / 1; color: var(--muted); font-size: .9375rem; font-weight: 600; }
 
 .hero-meta {
+    grid-area: 1 / 2;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 2px 14px;
-    margin-top: 13px;
     color: var(--muted);
     font-size: .8125rem;
 }
 
 .date b { margin-left: 4px; font-weight: 500; }
 
-.schedule { margin-top: 42px; }
-.schedule > h2 { margin-bottom: 6px; font-size: 1.125rem; }
-.schedule-intro { color: var(--muted); font-size: .9375rem; }
-.schedule-intro strong { color: var(--gold); }
-.table-draw { margin: 20px 0 26px; }
-.draw-heading { margin-bottom: 10px; font-size: 1rem; }
-.draw-note { margin-top: 8px; color: var(--gold); font-size: .8125rem; }
-.draw-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
-.draw-table { min-width: 0; }
-.draw-table h3 { color: var(--mint); font-size: 1rem; }
-.draw-table h3, .flow-map .stage-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
-.game-number { margin-inline-start: auto; color: var(--gold); font-size: .8125rem; font-weight: 700; white-space: nowrap; }
-.draw-table ul { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
-.draw-table li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 8px; padding: 5px 8px; border-radius: 4px; background: var(--result-bg, var(--row)); }
-.draw-pending { margin-top: 6px; color: var(--muted); font-size: .875rem; }
-.unassigned:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; }
-.unassigned h3 { color: var(--muted); font-size: .875rem; }
-
-.legend, .results, .players {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.playoff-flow {
-    margin-top: 28px;
-}
-
-.flow-title { margin-bottom: 5px; font-size: 1.16rem; }
-.flow-rule { margin-bottom: 14px; color: var(--muted); font-size: .875rem; }
-.flow-map {
-    --flow-gap: clamp(22px, 3vw, 38px);
-    --flow-row-gap: 10px;
-    --flow-wire: #83bfad;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--flow-gap) minmax(0, 1fr) var(--flow-gap) minmax(0, 1fr);
-    row-gap: var(--flow-row-gap);
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--row);
-}
-
-.flow-round { grid-row: 1; padding: 2px 0 6px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .8125rem; font-weight: 700; text-align: center; }
-.flow-round-one, .flow-opening { grid-column: 1; }
-.flow-round-two, .flow-qualifier { grid-column: 3; }
-.flow-round-three, .flow-final { grid-column: 5; }
-.flow-map .stage, .flow-arrow { grid-row: 3; }
-.flow-bypass {
-    --card-center: calc((100% - 2 * var(--flow-gap)) / 6);
-    position: relative;
-    grid-area: 2 / 1 / 3 / -1;
+.schedule { margin-top: 11px; }
+.schedule-heading, .match-heading, .match-lead {
     display: flex;
-    justify-content: center;
-    padding-bottom: 10px;
-    color: var(--mint);
-    font-size: .8125rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 10px;
 }
-.flow-bypass::before {
-    position: absolute;
-    inset: 40% var(--card-center) calc(-1 * var(--flow-row-gap));
-    border: 1px solid var(--flow-wire);
-    border-bottom: 0;
-    border-radius: 8px 8px 0 0;
-    content: "";
-}
-.flow-bypass::after {
-    position: absolute;
-    right: calc(var(--card-center) - 3px);
-    bottom: calc(3px - var(--flow-row-gap));
-    width: 6px;
-    height: 6px;
-    border-right: 1px solid var(--flow-wire);
-    border-bottom: 1px solid var(--flow-wire);
-    transform: rotate(45deg);
-    content: "";
-}
-.flow-bypass span { position: relative; padding: 3px 12px; border: 1px solid #a1e0cf55; border-radius: 5px; background: var(--row); }
-.flow-final { border-color: #a1e0cf55; }
-.flow-map .stage-card { padding: 11px; border-radius: 8px; }
-.flow-map .stage-heading { margin-bottom: 7px; }
-.flow-map .stage-heading h4 { margin: 0; color: var(--mint); font-size: clamp(.9rem, 1.55vw, 1.125rem); line-height: 1.4; }
-.flow-map .round { display: none; }
-.flow-map .stage dl div { display: block; min-height: 0; padding: 5px 7px; font-size: .8125rem; line-height: 1.5; }
-.flow-map .stage dl div + div { margin-top: 4px; }
-.flow-map .stage dt { color: var(--muted); font-size: .75rem; }
-.flow-map .stage dd { color: var(--cream); overflow-wrap: anywhere; }
-.flow-map .stage .flow-advance { color: var(--mint); }
-.flow-map .stage .flow-next { color: var(--gold); }
-.flow-map .stage .flow-eliminated { color: #ffb1ae; }
-.flow-map .results li { flex-wrap: wrap; min-height: 0; padding: 5px 7px; font-size: .8125rem; }
-
-.flow-arrow { position: relative; align-self: center; height: 0; border-top: 1px solid currentColor; color: var(--flow-wire); }
-.flow-arrow-next { grid-column: 2; color: var(--gold); }
-.flow-arrow-final { grid-column: 4; }
-.flow-arrow::after {
-    position: absolute;
-    top: -4px;
-    right: 1px;
-    width: 6px;
-    height: 6px;
-    border-top: 1px solid currentColor;
-    border-right: 1px solid currentColor;
-    transform: rotate(45deg);
-    content: "";
-}
-.stage { min-width: 0; }
-.stage-heading { margin-bottom: 10px; }
-.round { color: var(--muted); font-size: .8125rem; }
-
-.stage-card {
-    padding: 16px;
+.schedule-heading { padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.schedule-heading h2 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.15; }
+.schedule-intro { color: var(--muted); font-size: .875rem; }
+.bracket-section { margin-top: 12px; }
+.bracket-nav { display: none; }
+.bracket-nav a {
+    padding: 3px 8px;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 4px;
+    color: var(--mint);
+    font-size: .75rem;
+    text-decoration: none;
+}
+.bracket-nav a:hover, .bracket-nav a:focus-visible { border-color: var(--mint); }
+.bracket-board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1.1fr)) minmax(0, 1fr);
+    align-items: start;
+    gap: 26px;
+}
+.bracket-column { min-width: 0; }
+.round-heading {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px 8px;
+    margin-bottom: 8px;
+}
+.round-heading-meta { grid-column: 1 / -1; color: var(--muted); font-size: .6875rem; line-height: 1.3; }
+.round-heading h3 { font-size: 1.3125rem; line-height: 1.2; scroll-margin-top: 24px; }
+.round-route { color: var(--muted); font-size: .75rem; text-align: end; }
+.bracket-final .round-heading h3 { color: var(--gold); }
+.bracket-column:not(.bracket-final) .round-heading::after {
+    position: absolute;
+    right: -20px;
+    bottom: 0;
+    color: #8fa5be;
+    font-size: 1rem;
+    content: "→";
+}
+.match-stack { display: grid; gap: 9px; }
+.match-card {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    padding: 7px 9px 8px;
+    border: 1px solid #394b63;
+    border-radius: 8px;
     background: var(--surface);
 }
-
-.stage dl div, .results li {
+.match-heading { align-items: center; color: var(--muted); font-size: .75rem; line-height: 1.2; }
+.match-heading strong { color: var(--cream); font-size: .9375rem; font-weight: 700; }
+.match-table-title { display: flex; align-items: baseline; gap: 8px; }
+.match-game { white-space: nowrap; }
+.match-outcome, .match-status {
+    color: var(--result, var(--muted));
+    font-size: .6875rem;
+    line-height: 1.25;
+}
+.match-awaiting { border-color: #ae843f; }
+.match-awaiting .match-status {
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: #4b3720;
+    color: #ffe0a0;
+    font-weight: 700;
+}
+.match-lead {
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 34px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: var(--mint);
+    color: #102f26;
+    line-height: 1.1;
+}
+.match-lead .result-name { font-size: 1.375rem; font-weight: 750; }
+.match-destination {
+    padding: 2px 5px;
+    border: 1px solid #598e78;
+    border-radius: 3px;
+    color: #164233;
+    font-size: .6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.match-players {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.match-players-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.match-players li, .results li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.results li { gap: 4px 8px; padding: 4px 0; border-top: 1px solid var(--line); font-size: .8125rem; }
+.match-players li {
+    align-items: center;
+    gap: 3px;
+    min-height: 24px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--row);
+    color: var(--cream);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.2;
+}
+.result-name { min-width: 0; overflow-wrap: anywhere; }
+.result-label { flex-shrink: 0; color: var(--result, var(--muted)); font-size: .75rem; }
+.match-players .result-label { font-size: .6875rem; font-weight: 400; white-space: nowrap; }
+.outcome-advance { --result: #a4ecb3; }
+.outcome-next { --result: #f7d68b; }
+.outcome-out { --result: #ffb1ae; }
+.bracket-note { margin-top: 5px; color: var(--muted); font-size: .75rem; }
+.bracket-note strong { color: var(--gold); font-weight: 600; }
+.bracket-pool:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 2px 10px;
-    min-height: 44px;
-    padding: 8px 11px;
+    gap: 4px 10px;
+    margin-top: 6px;
+    padding: 5px 8px;
+    border: 1px dashed #536783;
     border-radius: 6px;
-    background: var(--row);
-    font-size: .9375rem;
+    background: #141e2c;
+}
+.bracket-pool h4 { margin: 0; font-size: .8125rem; font-weight: 600; }
+.bracket-pool .players { flex: 1 1 154px; }
+.bracket-pool .players li { padding: 2px 5px; color: #e0e9f8; font-size: .8125rem; font-weight: 650; line-height: 1.4; }
+.bracket-final .match-card { padding: 9px 11px 11px; border-color: #947547; background: #27241f; }
+.bracket-final .match-heading strong { color: #f6e6bf; font-size: 1.0625rem; }
+.final-match-format { color: #c6beb0; font-size: .75rem; }
+.final-progress:not([hidden]) { display: flex; align-items: baseline; gap: 5px; color: #d8c39b; font-size: .6875rem; }
+.final-progress span { color: var(--gold); font-size: 1.5rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.final-seat-list:not([hidden]) { display: grid; gap: 9px; margin-top: 9px; }
+.final-seat-list p { margin-bottom: 3px; color: #d8c39b; font-size: .75rem; }
+.final-seat-list ol, .results, .players { margin: 0; padding: 0; list-style: none; }
+.final-seat-list ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.final-seat-list li {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    min-width: 0;
+    padding: 6px 7px;
+    border: 1px solid #846b3e;
+    border-radius: 5px;
+    background: #473821;
+    color: #ffe7a5;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.seat-source { color: #c8b797; font-size: .6875rem; font-weight: 500; white-space: nowrap; }
+.final-seat-list .seat-pending {
+    border: 1px dashed #807259;
+    background: transparent;
+    color: #c6beb0;
+    font-size: .8125rem;
+    font-weight: 500;
 }
 
-.stage dl div + div, .results li + li { margin-top: 7px; }
-.stage dt { color: var(--cream); }
-.stage dd { color: var(--muted); }
-
-.outcome-advance { --result: #a4ecb3; --result-bg: #28624a; }
-.outcome-next { --result: #f7d68b; --result-bg: #5b4a2e; }
-.outcome-out { --result: #ffb1ae; --result-bg: #54333d; }
-
-.results li {
-    flex-wrap: nowrap;
-    min-height: 38px;
-    background: var(--result-bg, var(--row));
+.champion-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 144px;
+    margin-top: 12px;
+    padding: 17px 16px;
+    overflow: hidden;
+    border: 1px solid #aa8547;
+    border-radius: 8px;
+    background: radial-gradient(ellipse at 84% 47%, #594122, transparent 69%), #2c251b;
+    box-shadow: inset 0 1px #f4cf7860, 0 4px 22px #e9b55616;
 }
-
-.result-name { overflow-wrap: anywhere; }
-.result-label { flex-shrink: 0; color: var(--result, var(--muted)); font-size: .8125rem; }
+.champion-card::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 37%, #ffe2a838 50%, transparent 63%);
+    transform: translateX(-100%);
+    animation: champion-sweep 1.45s .2s ease-out both;
+    pointer-events: none;
+    content: "";
+}
+.champion-card h4 { margin: 0 0 4px; color: var(--gold); font-size: 1.0625rem; line-height: 1.2; }
+.champion-name {
+    color: #fff0ce;
+    font-size: clamp(1.375rem, 2.35vw, 1.875rem);
+    font-weight: 750;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+.champion-name.winner { font-size: clamp(1.75rem, 2.7vw, 2.25rem); }
+.champion-mark {
+    display: grid;
+    place-items: center;
+    width: clamp(64px, 6.5vw, 84px);
+    aspect-ratio: 1;
+    border: 1px solid #b18b4c;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #785b2e, #382918 75%);
+    box-shadow: inset 0 0 0 4px #2a2119a0, 0 0 21px #f6be5830;
+}
+.champion-mark::before {
+    width: 58%;
+    height: 39%;
+    background: linear-gradient(#ffedb2, #dfac51);
+    clip-path: polygon(0 20%, 26% 47%, 50% 0, 74% 47%, 100% 20%, 86% 94%, 14% 94%);
+    content: "";
+}
+@keyframes champion-sweep {
+    to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .champion-card::after { animation: none; }
+}
 
 .schedule-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px 14px;
-    margin-top: 13px;
+    margin-top: 5px;
     color: var(--muted);
     font-size: .8125rem;
 }
-
-.legend { display: flex; flex-wrap: wrap; gap: 3px 13px; }
-.legend li::before {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 5px;
-    border-radius: 50%;
-    background: var(--result);
-    vertical-align: 2px;
-    content: "";
-}
+.draw-note { margin-top: 7px; color: var(--gold); font-size: .75rem; }
 
 .roster {
     display: flex;
@@ -322,7 +366,7 @@ body {
 }
 
 .rules { margin-top: 26px; }
-.rules h2, .server h2 { margin-bottom: 7px; font-size: 1rem; }
+.rules h2 { margin-bottom: 7px; font-size: 1rem; }
 
 .rule-grid {
     display: grid;
@@ -338,39 +382,26 @@ body {
 .rule-card ol + p { margin-top: 8px; }
 .rule-card strong { color: var(--cream); }
 
-.server {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px 20px;
+.event-footer {
+    display: grid;
+    gap: 14px;
     margin-top: 26px;
     padding-top: 13px;
     border-top: 1px solid var(--line);
 }
 
-.server-details { flex: 1 1 340px; min-width: 0; }
-.server p { color: var(--muted); font-size: .875rem; }
-.server .event-disclaimer { margin-top: 7px; font-size: .75rem; }
-
-.server code {
-    display: inline-block;
-    margin-top: 5px;
-    color: var(--muted);
-    font: .8125rem/1.6 Consolas, "Microsoft YaHei", monospace;
-    overflow-wrap: anywhere;
-}
-
 .footer-credits {
     display: grid;
-    grid-template-columns: auto max-content minmax(112px, 1fr);
-    gap: 7px 8px;
-    min-width: 0;
-    margin-inline-start: auto;
+    grid-template-columns: max-content minmax(0, max-content);
+    gap: 6px 10px;
+    align-items: start;
 }
 
-.server .planner-card {
-    grid-area: 2 / 3;
+.footer-credits h2 { padding-top: 8px; font-size: .9375rem; }
+.credit-cards { display: grid; grid-template-columns: minmax(0, max-content) minmax(112px, max-content); gap: 6px; }
+
+.planner-card {
+    grid-column: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -380,25 +411,12 @@ body {
     border: 1px solid var(--line);
     border-radius: 5px;
     background: var(--surface);
+    color: var(--muted);
     font-size: .75rem;
     line-height: 1.4;
 }
 
 .planner-card strong { color: var(--mint); font: italic 800 1.125rem/1 Arial, sans-serif; }
-
-.sponsors {
-    grid-area: 1 / 1 / 2 / -1;
-    display: grid;
-    grid-template-columns: subgrid;
-}
-
-.server .sponsors-heading {
-    align-self: center;
-    margin: 0 6px 0 0;
-    color: var(--cream);
-    font-size: 0.9375rem;
-    white-space: nowrap;
-}
 
 .sponsor {
     display: flex;
@@ -412,39 +430,33 @@ body {
     background: var(--surface);
 }
 
-.sponsor-label, .sponsor-role { color: var(--muted); font-size: 0.75rem; line-height: 1.4; white-space: nowrap; }
+.sponsor-label { color: var(--muted); font-size: .75rem; line-height: 1.4; }
 .sponsor-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; }
-.sponsor strong { color: var(--mint); font: italic 800 1.75rem/1 Arial, sans-serif; }
-.sponsor .support-names strong { font-size: clamp(1.125rem, 2vw, 1.375rem); }
-.sponsor-prize strong { color: var(--gold); }
+.sponsor-name strong { color: var(--mint); font: italic 800 clamp(1.125rem, 2vw, 1.375rem)/1 Arial, sans-serif; }
+.sponsor-event .sponsor-name strong { color: var(--gold); font-size: 1.75rem; }
+
+.event-disclaimer { padding-top: 10px; border-top: 1px solid var(--line); }
+.event-disclaimer h2 { margin-bottom: 3px; font-size: .875rem; }
+.event-disclaimer p { color: var(--muted); font-size: .8125rem; }
 
 @media (max-width: 640px) {
     .page { width: calc(100% - 32px); padding-top: 15px; }
     .topbar { flex-wrap: wrap; padding-bottom: 9px; }
     .topbar nav { gap: 4px; }
-    .hero { padding-top: 28px; }
-    .schedule { margin-top: 31px; }
-    .draw-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .draw-table li { font-size: .875rem; }
-    .stage-heading { display: flex; align-items: baseline; gap: 8px; margin-bottom: 5px; text-align: left; }
-    .stage-card { padding: 10px; }
-    .stage dl div, .results li { min-height: 37px; padding-block: 5px; }
     .roster { margin-top: 25px; }
     .rule-grid { grid-template-columns: 1fr; gap: 13px; }
     .rule-card + .rule-card { padding: 11px 0 0; border: 0; border-top: 1px solid var(--line); }
-    .footer-credits { width: 100%; grid-template-columns: auto minmax(0, 1.65fr) minmax(112px, 1fr); column-gap: 6px; }
-    .server .sponsors-heading { margin-inline-end: 2px; font-size: 0.875rem; }
     .sponsor { padding-inline: 9px; }
-    .sponsor-label, .sponsor-role { font-size: 0.6875rem; }
 }
 
-@media (max-width: 720px) {
-    .flow-map { grid-template-columns: 1fr; gap: 9px; }
-    .flow-map .stage { grid-column: auto; grid-row: auto; }
-    .flow-round, .flow-arrow, .flow-bypass { display: none; }
-    .flow-map .round { display: block; }
-    .flow-map .stage-heading h4 { font-size: 1.0625rem; }
-    .flow-map .stage dl div { display: flex; }
+@media (max-width: 910px) {
+    .bracket-nav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .bracket-board { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .bracket-column:not(.bracket-final) .round-heading::after { display: none; }
+}
+@media (max-width: 460px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-meta { grid-area: 2 / 1; }
 }
 </style>
 <script src="./dp2-players.js" defer></script>
@@ -462,10 +474,6 @@ body {
     <main>
         <section class="hero" aria-labelledby="title">
             <h1 id="title">S2 <span data-page-title>比赛赛程</span></h1>
-            <div class="champion">
-                <h2><span class="champion-mark" aria-hidden="true">♔</span>S2 赌王</h2>
-                <p class="champion-name" data-champion>冠军尚未决出</p>
-            </div>
             <div class="hero-meta">
                 <p data-tournament-status>报名中</p>
                 <p class="date">开赛日期 <b data-tournament-date>待公布</b></p>
@@ -473,80 +481,86 @@ body {
         </section>
 
         <section class="schedule" aria-labelledby="schedule-title">
-            <h2 id="schedule-title" data-schedule-title>赛程安排</h2>
-            <p class="schedule-intro">两轮资格赛 · <strong>6 人同桌决赛</strong> · 共 3 轮、7 局</p>
+            <header class="schedule-heading">
+                <h2 id="schedule-title" data-schedule-title>赛程安排</h2>
+                <p class="schedule-intro">3 轮 · 7 局 · 6 人同桌决赛</p>
+            </header>
 
-            <section class="table-draw" aria-labelledby="lower-draw-title">
-                <h3 id="lower-draw-title" class="draw-heading">败者组分桌与赛果</h3>
-                <div class="draw-tables" data-lower-draw-tables></div>
-                <div class="unassigned" data-lower-unassigned hidden>
-                    <h3 id="lower-unassigned-title">败者组未分组名单<span data-unassigned-count></span></h3>
-                    <ul class="players" data-unassigned-list aria-labelledby="lower-unassigned-title" role="list"></ul>
+            <section class="bracket-section" id="flow-title" aria-label="晋级路线图">
+                <nav class="bracket-nav" aria-label="跳到赛程轮次">
+                    <a href="#draw-title">小组赛</a>
+                    <a href="#lower-draw-title">败者组</a>
+                    <a href="#final-round-title">总决赛</a>
+                </nav>
+                <div class="bracket-board">
+                    <section class="bracket-column" aria-labelledby="draw-title" data-round="group">
+                        <header class="round-heading">
+                            <p class="round-heading-meta">第 1 轮 · 第 1–3 局</p>
+                            <h3 id="draw-title">小组赛</h3>
+                            <p class="round-route">头名直通决赛 · 其余进败者组</p>
+                        </header>
+                        <div class="match-stack" data-draw-tables></div>
+                        <p class="bracket-note"><span data-round-detail="matchups">19 人参赛</span> · <span data-round-detail="advanceSlots">3 人直通决赛</span></p>
+                        <div class="bracket-pool" data-unassigned hidden>
+                            <h4 id="unassigned-title">未分组名单<span data-unassigned-count></span></h4>
+                            <ul class="players" data-unassigned-list aria-labelledby="unassigned-title" role="list"></ul>
+                        </div>
+                        <p class="draw-note" data-draw-note hidden>请核对首轮分组名单。</p>
+                    </section>
+
+                    <section class="bracket-column" aria-labelledby="lower-draw-title" data-round="secondQualifier">
+                        <header class="round-heading">
+                            <p class="round-heading-meta">第 2 轮 · 第 4–6 局</p>
+                            <h3 id="lower-draw-title">败者组</h3>
+                            <p class="round-route" data-round-detail="advanceSlots">每桌头名晋级决赛</p>
+                        </header>
+                        <div class="match-stack" data-lower-draw-tables></div>
+                        <div class="bracket-pool" data-lower-unassigned hidden>
+                            <h4 id="lower-unassigned-title">败者组未分组名单<span data-unassigned-count></span></h4>
+                            <ul class="players" data-unassigned-list aria-labelledby="lower-unassigned-title" role="list"></ul>
+                        </div>
+                        <p class="bracket-note" data-round-overview data-round-detail="entrants"><strong>16 人</strong> 从小组赛进入败者组</p>
+                        <ul class="results" aria-label="败者组赛果" role="list" hidden></ul>
+                    </section>
+
+                    <section class="bracket-column bracket-final" aria-labelledby="final-round-title" data-round="final">
+                        <header class="round-heading">
+                            <p class="round-heading-meta">第 3 轮 · 第 7 局</p>
+                            <h3 id="final-round-title">总决赛</h3>
+                        </header>
+                        <article class="match-card">
+                            <header class="match-heading">
+                                <strong>六人决赛桌</strong>
+                                <p class="final-progress" data-final-progress hidden><span data-final-seat-count></span> 席已确认</p>
+                            </header>
+                            <div data-round-overview>
+                                <p class="final-match-format" data-round-detail="entrants">等积分开局，最后留桌者夺冠</p>
+                                <div class="final-seat-list" data-final-seats hidden>
+                                    <div>
+                                        <p id="opening-seats-title">首轮直通</p>
+                                        <ol data-opening-seats aria-labelledby="opening-seats-title" role="list"></ol>
+                                    </div>
+                                    <div>
+                                        <p id="lower-seats-title">败者组晋级</p>
+                                        <ol data-lower-seats aria-labelledby="lower-seats-title" role="list"></ol>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul class="results" aria-label="总决赛赛果" role="list" hidden></ul>
+                        </article>
+                        <section class="champion-card" aria-labelledby="champion-title">
+                            <div>
+                                <h4 id="champion-title">S2 赌王</h4>
+                                <p class="champion-name" data-champion>冠军待揭晓</p>
+                            </div>
+                            <span class="champion-mark" aria-hidden="true"></span>
+                        </section>
+                    </section>
                 </div>
+                <noscript>请启用 JavaScript 查看分组与赛果。</noscript>
             </section>
 
-            <section class="table-draw" aria-labelledby="draw-title">
-                <h3 id="draw-title" class="draw-heading">首轮分组与赛果</h3>
-                <div class="draw-tables" data-draw-tables></div>
-                <div class="unassigned" data-unassigned hidden>
-                    <h3 id="unassigned-title">未分组名单<span data-unassigned-count></span></h3>
-                    <ul class="players" data-unassigned-list aria-labelledby="unassigned-title" role="list"></ul>
-                </div>
-                <p class="draw-note" data-draw-note hidden>请核对首轮分组名单。</p>
-                <noscript>请启用 JavaScript 查看分桌名单。</noscript>
-            </section>
-
-            <section class="playoff-flow" aria-labelledby="flow-title">
-                <h3 id="flow-title" class="flow-title">赛程规则</h3>
-                <p class="flow-rule">每桌打到只剩 1 人。同一手结算后，积分归零的选手同时下桌。</p>
-                <div class="flow-map">
-                    <p class="flow-round flow-round-one" aria-hidden="true">第 1 轮 · 3 局</p>
-                    <p class="flow-round flow-round-two" aria-hidden="true">第 2 轮 · 3 局</p>
-                    <p class="flow-round flow-round-three" aria-hidden="true">第 3 轮 · 1 局</p>
-                    <p class="flow-bypass" aria-hidden="true"><span>首轮 3 位桌冠军直通总决赛</span></p>
-
-                    <article class="stage stage-card flow-opening" data-round="group">
-                        <div class="stage-heading"><p class="round">第 1 轮</p><h4 aria-label="第 1 轮资格赛">首轮资格赛</h4><span class="game-number">第 1–3 局</span></div>
-                        <dl>
-                            <div><dt>19 人 · 3 组</dt><dd data-round-detail="matchups">A、B 组各 6 人，C 组 7 人</dd></div>
-                            <div><dt>每桌头名</dt><dd class="flow-advance" data-round-detail="advanceSlots">3 人直进总决赛</dd></div>
-                            <div><dt>其余选手</dt><dd class="flow-next">16 人进入败者组</dd></div>
-                        </dl>
-                    </article>
-
-                    <div class="flow-arrow flow-arrow-next" aria-hidden="true"></div>
-
-                    <article class="stage stage-card flow-qualifier" data-round="secondQualifier">
-                        <div class="stage-heading"><p class="round">第 2 轮</p><h4 aria-label="第 2 轮资格赛">第二轮资格赛</h4><span class="game-number">第 4–6 局</span></div>
-                        <dl>
-                            <div><dt>败者组 · 16 人 · 3 桌</dt><dd data-round-detail="entrants">A 组已赛，其余选手待分组</dd></div>
-                            <div><dt>每桌头名</dt><dd class="flow-advance" data-round-detail="advanceSlots">3 人进总决赛</dd></div>
-                            <div><dt>其余选手</dt><dd class="flow-eliminated">13 人淘汰</dd></div>
-                        </dl>
-                        <ul class="results" aria-label="第二轮资格赛赛果" role="list" hidden></ul>
-                    </article>
-
-                    <div class="flow-arrow flow-arrow-final" aria-hidden="true"></div>
-
-                    <article class="stage stage-card flow-final" data-round="final">
-                        <div class="stage-heading"><p class="round">第 3 轮</p><h4 aria-label="第 3 轮总决赛">总决赛</h4><span class="game-number">第 7 局</span></div>
-                        <dl>
-                            <div><dt>6 人 · 1 桌</dt><dd data-round-detail="entrants">两轮资格赛各晋级 3 人</dd></div>
-                            <div><dt>开局</dt><dd>6 人初始积分相同</dd></div>
-                            <div><dt>最后留下的 1 人</dt><dd class="flow-advance">S2 赌王</dd></div>
-                        </dl>
-                        <ul class="results" aria-label="总决赛赛果" role="list" hidden></ul>
-                    </article>
-                </div>
-            </section>
-            <div class="schedule-meta">
-                <ul class="legend" aria-label="赛果颜色图例" role="list">
-                    <li class="outcome-advance">绿色 · 晋级 / 冠军</li>
-                    <li class="outcome-next">黄色 · 进入败者组</li>
-                    <li class="outcome-out">红色 · 淘汰 / 退赛</li>
-                </ul>
-                <p data-registration-note>开赛时间待公布。</p>
-            </div>
+            <p class="schedule-meta" data-registration-note>开赛时间待公布。</p>
         </section>
 
         <aside class="roster" aria-labelledby="lineup" data-registration-roster hidden>
@@ -566,39 +580,37 @@ body {
                         <li>一桌完整比赛计 1 局。支持多桌时，同一轮可以并行开打。只有一桌时，按局号依次开打。</li>
                     </ol>
                     <p><strong>总决赛</strong>由两轮资格赛的 6 位桌冠军同桌决出，积分归零即淘汰，最后留在桌上的人夺冠。</p>
-                    <p>比赛服仅支持命令行模式，<strong>每桌最多 6 人</strong>。</p>
+                    <p>皇家德州扑克，仅使用 10、J、Q、K、A，最少下注 100 积分，<strong>每桌最多 6 人</strong>。</p>
                     <p>比赛日期：<span data-tournament-date>待公布</span></p>
                 </div>
                 <div class="rule-card">
-                    <h3>冠军奖励</h3>
-                    <p>冠军奖励为 <strong>S2 赌王称号</strong> + <strong>50 元 KFC 套餐</strong>。</p>
-                    <p>蝉联 S1、S2 为 <strong>S1S2 赌王</strong>。报名免费。</p>
+                    <h3>冠军称号</h3>
+                    <p>冠军获得 <strong>S2 赌王</strong> 群内称号。</p>
+                    <p>蝉联 S1、S2 为 <strong>S1S2 赌王</strong>。</p>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="server" aria-labelledby="server-title">
-        <div class="server-details">
-            <h2 id="server-title">专用比赛服务器</h2>
-            <p>皇家德州扑克 · 最少下注 100 · 仅保留 10、J、Q、K、A · 仅支持命令行</p>
-            <code aria-label="启动命令">./client -h 182.38.178.21 -n {你的名字}</code>
-            <p class="event-disclaimer">免责声明 · 纯属娱乐</p>
-        </div>
-        <div class="footer-credits">
-            <section class="sponsors" aria-labelledby="thanks-title">
-                <h2 id="thanks-title" class="sponsors-heading">感谢</h2>
+    <footer class="event-footer">
+        <section class="footer-credits" aria-labelledby="thanks-title">
+            <h2 id="thanks-title">感谢</h2>
+            <div class="credit-cards">
                 <div class="sponsor">
                     <span class="sponsor-label">服务器与技术支持</span>
-                    <span class="sponsor-name support-names"><strong>miko</strong> <strong>牛油果</strong> <strong>赌神</strong> <strong>PA</strong></span>
+                    <span class="sponsor-name"><strong>miko</strong> <strong>牛油果</strong> <strong>赌神</strong> <strong>PA</strong></span>
                 </div>
-                <div class="sponsor sponsor-prize">
-                    <span class="sponsor-label">本次奖品由</span>
-                    <span class="sponsor-name"><strong>nico</strong><span class="sponsor-role">赞助</span></span>
+                <div class="sponsor sponsor-event">
+                    <span class="sponsor-label">活动赞助</span>
+                    <span class="sponsor-name"><strong>nico</strong></span>
                 </div>
-            </section>
-            <p class="planner-card"><span>策划与统筹</span> <strong>PA</strong></p>
-        </div>
+                <p class="planner-card"><span>策划与统筹</span> <strong>PA</strong></p>
+            </div>
+        </section>
+        <section class="event-disclaimer" aria-labelledby="disclaimer-title">
+            <h2 id="disclaimer-title">免责声明</h2>
+            <p>本活动仅供群内交流，纯属娱乐。报名免费，比赛积分仅用于对局，不可兑换现金或实物。请理性参与，勿组织或参与场外押注。</p>
+        </section>
     </footer>
 </div>
 </body>
