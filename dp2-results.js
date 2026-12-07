@@ -3,7 +3,7 @@
 // name 使用报名名。赛果公布时需要显示不同写法，可填 displayName。
 // outcome 可填「晋级总决赛」「进入败者组」「晋级」「淘汰」「退赛」「冠军」。
 const dp2Results = {
-    status: "比赛中",
+    status: "已结束",
     date: "",
     group: {
         matchups: "",
@@ -67,7 +67,7 @@ const dp2Results = {
             },
         ],
     },
-    final: { entrants: "", players: [] },
+    final: { entrants: "", winner: "fff", players: [] },
 };
 
 const outcomeClasses = {
@@ -260,10 +260,11 @@ if (dp2Results.status === "已结束") {
     document.querySelector("[data-schedule-title]").textContent = "各轮赛果";
 }
 
-const winner = dp2Results.final.players.find(player => player.outcome === "冠军");
+const winner = dp2Results.final.winner
+    ?? dp2Results.final.players.find(player => player.outcome === "冠军")?.name;
 if (winner) {
     const champion = document.querySelector("[data-champion]");
-    champion.textContent = winner.name;
+    champion.textContent = displayNames.get(winner) ?? winner;
     champion.classList.add("winner");
 }
 
